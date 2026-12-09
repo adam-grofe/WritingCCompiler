@@ -20,7 +20,8 @@ public class TokenGenerator: IIncrementalGenerator
                 var containingClass = context.TargetSymbol as INamedTypeSymbol;
                 return new TokenClassModel(
                     Namespace: containingClass?.ContainingNamespace?.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithGlobalNamespaceStyle(SymbolDisplayGlobalNamespaceStyle.Omitted)),
-                    ClassName: containingClass?.Name ?? string.Empty
+                    ClassName: containingClass?.Name ?? string.Empty,
+                    Pattern: context.Attributes[0].ConstructorArguments[0].Value as string ?? string.Empty
                 );
             }
         );
@@ -35,7 +36,7 @@ public class TokenGenerator: IIncrementalGenerator
                 {
                     partial class {{model.ClassName}}
                     {
-                        private static readonly Regex _regex = new Regex(@"^return\b");
+                        private static readonly Regex _regex = new Regex(@"{{model.Pattern}}");
 
                         public {{model.ClassName}}(string input, int lineNumber)
                             : base(_regex, input, lineNumber){}
@@ -50,11 +51,13 @@ public class TokenGenerator: IIncrementalGenerator
     {
         public string? Namespace { get; }
         public string ClassName { get; }
+        public string Pattern { get; }
 
-        public TokenClassModel(string? Namespace, string ClassName)
+        public TokenClassModel(string? Namespace, string ClassName, string Pattern)
         {
             this.Namespace = Namespace;
             this.ClassName = ClassName;
+            this.Pattern = Pattern;
         }
     }
 }
