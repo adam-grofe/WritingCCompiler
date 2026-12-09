@@ -1,13 +1,9 @@
 ﻿using System.Text.RegularExpressions;
+using CompilerGenerators.Tokens;
 
 namespace CompilerBackend.Lexer.Tokens;
 
-public class ReturnToken : TokenBase
+[Token(@"^return\b")]
+public partial class ReturnToken : TokenBase
 {
-    private static readonly Regex _returnRegex = new Regex(@"^return\b");
-
-    public ReturnToken(string input, int lineNumber)
-    : base(_returnRegex, input, lineNumber)
-    {
-    }
 }
