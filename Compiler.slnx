@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="CompilerBackend/CompilerBackend.csproj" />
   <Project Path="CompilerGenerators/CompilerGenerators.csproj" />
+  <Project Path="CompilerGeneratorTests/CompilerGeneratorTests.csproj" />
   <Project Path="CompilerTests/CompilerTests.csproj" />
   <Project Path="ConsoleFrontend/ConsoleFrontend.csproj" />
 </Solution>

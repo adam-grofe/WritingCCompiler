@@ -14,11 +14,13 @@ public sealed class TokenAttributeGenerator : IIncrementalGenerator
         [AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
         sealed class TokenAttribute : Attribute
         {
-            public TokenAttribute(string pattern)
+            public TokenAttribute(string pattern, int priority)
             {
                 Pattern = pattern;
+                Priority = priority;
             }
             public string Pattern { get; }
+            public int Priority { get; }
         }
         """;
     public void Initialize(IncrementalGeneratorInitializationContext context)

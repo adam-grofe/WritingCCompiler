@@ -3,47 +3,52 @@ using CompilerGenerators.Tokens;
 
 namespace CompilerBackend.Lexer.Tokens;
 
-[Token(@"^void\b")]
+[Token(@"^void\b", 2)]
 public partial class VoidToken : TokenBase
 {
 }
 
-[Token(@"^int\b")]
+[Token(@"^return\b", 1)]
+public partial class ReturnToken : TokenBase
+{
+}
+
+[Token(@"^int\b", 0)]
 public partial class IntToken : TokenBase
 {
 }
 
-[Token(@"^\d+\b")]
+[Token(@"^\d+\b", 3)]
 public partial class ConstantToken : TokenBase
 {
 }
 
-[Token(@"^[a-zA-Z_]\w*\b")]
+[Token(@"^[a-zA-Z_]\w*\b", 9)]
 public partial class IdentifierToken : TokenBase
 {
 }
 
-[Token(@"^;")]
+[Token(@"^;", 4)]
 public partial class SemicolonToken : TokenBase
 {
 }
 
-[Token(@"^\(")]
+[Token(@"^\(", 7)]
 public partial class OpenParenthesisToken : TokenBase
 {
 }
 
-[Token(@"^\)")]
+[Token(@"^\)", 8)]
 public partial class CloseParenthesisToken : TokenBase
 {
 }
 
-[Token(@"^\{")]
+[Token(@"^\{", 5)]
 public partial class OpenBraceToken : TokenBase
 {
 }
 
-[Token(@"^\}")]
+[Token(@"^\}", 6)]
 public partial class CloseBraceToken : TokenBase
 {
 }

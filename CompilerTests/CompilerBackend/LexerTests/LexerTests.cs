@@ -1,10 +1,35 @@
 ﻿using CompilerBackend.Lexer;
+using CompilerBackend.Lexer.Tokens;
+using System;
 using System.Data;
 
 namespace CompilerTests.CompilerBackend.LexerTests;
 
 public class LexerTests
 {
+    [Theory]
+    [InlineData("int", typeof(IntToken))]
+    [InlineData("return", typeof(ReturnToken))]
+    [InlineData("void", typeof(VoidToken))]
+    [InlineData("0", typeof(ConstantToken))]
+    [InlineData(";", typeof(SemicolonToken))]
+    [InlineData("{", typeof(OpenBraceToken))]
+    [InlineData("}", typeof(CloseBraceToken))]
+    [InlineData("(", typeof(OpenParenthesisToken))]
+    [InlineData(")", typeof(CloseParenthesisToken))]
+    [InlineData("name", typeof(IdentifierToken))]
+    public void EveryAttributedToken_IsRegistered(string input, Type expectedType)
+    {
+        // Arrange
+        var source = input;
+
+        // Act
+        var token = Assert.Single(AGLexer.Tokenize(source));
+
+        // Assert
+        Assert.Equal(expectedType, token.GetType());
+    }
+
     [Theory]
     [InlineData("return 0;", new string[] { "return", "0", ";" }, new int[] { 1, 1, 1 })]
     [InlineData("return 5;", new string[] { "return", "5", ";" }, new int[] { 1, 1, 1 })]
